@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MolecularDrinks - Liquid Glass</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #fafafa;
+            color: #1a1a1a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 0 40px;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            font-weight: 300;
+            letter-spacing: -1px;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .tagline {
+            font-size: 1.1em;
+            color: #666;
+            font-weight: 300;
+        }
+
+        .phase {
+            display: none;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .phase.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* DNA Collection Phase */
+        .dna-collection {
+            text-align: center;
+            max-width: 600px;
+            margin: 80px auto;
+        }
+
+        .dna-collection h2 {
+            font-size: 2em;
+            font-weight: 300;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .dna-collection p {
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1.05em;
+        }
+
+        .primary-button {
+            padding: 16px 48px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .primary-button:hover {
+            background: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .status-text {
+            margin-top: 30px;
+            font-size: 1.1em;
+            color: #666;
+            min-height: 30px;
+        }
+
+        /* Gene Config Phase */
+        .gene-config {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2em;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1.05em;
+        }
+
+        .gene-slider-item {
+            margin: 30px 0;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .gene-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .gene-label {
+            font-size: 1.1em;
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+
+        .gene-value-display {
+            font-size: 1.4em;
+            font-weight: 300;
+            color: #1a1a1a;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #e0e0e0;
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #1a1a1a;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.3);
+            box-shadow: 0 0 0 8px rgba(26,26,26,0.1);
+        }
+
+        /* Liquid Glass Sphere - Enhanced */
+        .sphere-showcase {
+            margin: 60px 0;
+            text-align: center;
+            padding: 80px 60px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        .liquid-sphere-container {
+            width: 320px;
+            height: 320px;
+            margin: 40px auto;
+            position: relative;
+            filter: drop-shadow(0 30px 60px rgba(0,0,0,0.25));
+        }
+
+        /* Liquid Blob Shape using SVG filter */
+        .liquid-blob {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            animation: blobFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes blobFloat {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg);
+            }
+            50% { 
+                transform: translateY(-15px) rotate(5deg);
+            }
+        }
+
+        /* Glass Outer Shell with chromatic aberration */
+        .glass-shell {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: morphBlob 8s ease-in-out infinite;
+            border-radius: 45% 55% 52% 48% / 48% 45% 55% 52%;
+        }
+
+        @keyframes morphBlob {
+            0%, 100% {
+                border-radius: 45% 55% 52% 48% / 48% 45% 55% 52%;
+            }
+            25% {
+                border-radius: 52% 48% 45% 55% / 55% 52% 48% 45%;
+            }
+            50% {
+                border-radius: 48% 52% 55% 45% / 45% 48% 52% 55%;
+            }
+            75% {
+                border-radius: 55% 45% 48% 52% / 52% 55% 45% 48%;
+            }
+        }
+
+        /* Multi-layer glass effect */
+        .glass-layer-1 {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.9), transparent 40%),
+                radial-gradient(ellipse at 70% 80%, rgba(255,255,255,0.3), transparent 30%);
+            mix-blend-mode: overlay;
+            animation: morphBlob 8s ease-in-out infinite;
+            border-radius: 45% 55% 52% 48% / 48% 45% 55% 52%;
+        }
+
+        .glass-layer-2 {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1), transparent 60%);
+            backdrop-filter: blur(1px);
+            animation: morphBlob 8s ease-in-out infinite 1s;
+            border-radius: 45% 55% 52% 48% / 48% 45% 55% 52%;
+        }
+
+        /* Chromatic glass edge - RGB split effect */
+        .glass-edge-r,
+        .glass-edge-g,
+        .glass-edge-b {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid;
+            animation: morphBlob 8s ease-in-out infinite;
+            border-radius: 45% 55% 52% 48% / 48% 45% 55% 52%;
+            opacity: 0.6;
+            mix-blend-mode: screen;
+        }
+
+        .glass-edge-r {
+            border-color: rgba(255, 100, 150, 0.8);
+            transform: translate(-1px, -1px);
+        }
+
+        .glass-edge-g {
+            border-color: rgba(100, 255, 150, 0.8);
+            transform: translate(0px, 0px);
+        }
+
+        .glass-edge-b {
+            border-color: rgba(100, 150, 255, 0.8);
+            transform: translate(1px, 1px);
+        }
+
+        /* Inner liquid core */
+        .liquid-core {
+            position: absolute;
+            width: 75%;
+            height: 75%;
+            top: 12.5%;
+            left: 12.5%;
+            overflow: hidden;
+            animation: morphBlob 8s ease-in-out infinite 0.5s;
+            border-radius: 45% 55% 52% 48% / 48% 45% 55% 52%;
+        }
+
+        /* Molecular blobs with flowing animation */
+        .molecule-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(12px);
+            opacity: 0.7;
+            animation: flowBlob 10s ease-in-out infinite;
+        }
+
+        @keyframes flowBlob {
+            0%, 100% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            20% {
+                transform: translate(20px, -15px) scale(1.15) rotate(72deg);
+            }
+            40% {
+                transform: translate(-10px, 25px) scale(0.9) rotate(144deg);
+            }
+            60% {
+                transform: translate(15px, 10px) scale(1.1) rotate(216deg);
+            }
+            80% {
+                transform: translate(-15px, -10px) scale(0.95) rotate(288deg);
+            }
+        }
+
+        .blob-1 {
+            width: 90px;
+            height: 90px;
+            top: 15%;
+            left: 20%;
+            animation-delay: 0s;
+            animation-duration: 12s;
+        }
+
+        .blob-2 {
+            width: 70px;
+            height: 70px;
+            top: 55%;
+            left: 55%;
+            animation-delay: 2s;
+            animation-duration: 10s;
+        }
+
+        .blob-3 {
+            width: 60px;
+            height: 60px;
+            top: 70%;
+            left: 15%;
+            animation-delay: 4s;
+            animation-duration: 11s;
+        }
+
+        .blob-4 {
+            width: 50px;
+            height: 50px;
+            top: 30%;
+            left: 65%;
+            animation-delay: 3s;
+            animation-duration: 13s;
+        }
+
+        .blob-5 {
+            width: 55px;
+            height: 55px;
+            top: 50%;
+            left: 35%;
+            animation-delay: 1.5s;
+            animation-duration: 9s;
+        }
+
+        /* Surface tension effect - white rim */
+        .glass-rim {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid rgba(255,255,255,0.6);
+            animation: morphBlob 8s ease-in-out infinite;
+            border-radius: 45% 55% 52% 48% / 48% 45% 55% 52%;
+            box-shadow: 
+                inset 0 0 30px rgba(255,255,255,0.4),
+                0 0 20px rgba(255,255,255,0.3);
+        }
+
+        /* Specular highlights */
+        .specular-highlight {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            top: 15%;
+            left: 25%;
+            background: radial-gradient(circle, rgba(255,255,255,0.9), transparent 60%);
+            border-radius: 50%;
+            filter: blur(8px);
+            animation: highlightShimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes highlightShimmer {
+            0%, 100% { opacity: 0.9; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+
+        /* Shadow beneath */
+        .liquid-shadow {
+            position: absolute;
+            width: 85%;
+            height: 30px;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(ellipse, rgba(0,0,0,0.25), transparent);
+            filter: blur(20px);
+            animation: shadowPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes shadowPulse {
+            0%, 100% { 
+                transform: translateX(-50%) scale(1); 
+                opacity: 0.25; 
+            }
+            50% { 
+                transform: translateX(-50%) scale(1.15); 
+                opacity: 0.3; 
+            }
+        }
+
+        /* Flavor Info */
+        .flavor-info {
+            margin-top: 50px;
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        .flavor-name {
+            font-size: 1.6em;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        /* Button Group */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .secondary-button {
+            padding: 16px 36px;
+            background: white;
+            color: #1a1a1a;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .secondary-button:hover {
+            border-color: #1a1a1a;
+            transform: translateY(-2px);
+        }
+
+        /* Results Phase */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+        }
+
+        .result-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        }
+
+        .rank-badge {
+            display: inline-block;
+            background: #1a1a1a;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .sphere-small-container {
+            width: 220px;
+            height: 220px;
+            margin: 20px auto;
+            position: relative;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.2));
+        }
+
+        .match-score {
+            text-align: center;
+            font-size: 2.5em;
+            font-weight: 300;
+            color: #1a1a1a;
+            margin: 20px 0 10px;
+        }
+
+        .match-label {
+            text-align: center;
+            font-size: 0.9em;
+            color: #999;
+            margin-bottom: 25px;
+        }
+
+        .flavor-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .flavor-tag {
+            padding: 8px 16px;
+            background: #f5f5f5;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #333;
+        }
+
+        .genetic-reason {
+            margin-top: 25px;
+            padding: 20px;
+            background: #fafafa;
+            border-left: 3px solid #1a1a1a;
+            font-size: 0.95em;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Color Themes */
+        .color-blue { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .color-purple { 
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .color-cyan { 
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .color-green { 
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .color-orange { 
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        .color-pink { 
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+        .color-teal { 
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        .action-bar {
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MolecularDrinks</h1>
+            <p class="tagline">DNA-Crafted Liquid Glass Beverages</p>
+        </header>
+
+        <!-- Phase 1: DNA Collection -->
+        <div id="phase1" class="phase active">
+            <div class="dna-collection">
+                <h2>Begin DNA Analysis</h2>
+                <p>Start your personalized molecular beverage journey</p>
+                
+                <button class="primary-button" onclick="startAnalysis()">
+                    Analyze Genetic Profile
+                </button>
+                
+                <div id="statusText" class="status-text"></div>
+            </div>
+        </div>
+
+        <!-- Phase 2: Gene Configuration -->
+        <div id="phase2" class="phase">
+            <div class="gene-config">
+                <h2 class="section-title">Customize Your Genetic Profile</h2>
+                <p class="section-subtitle">Adjust markers to refine your taste preferences</p>
+                
+                <div id="geneSliders"></div>
+                
+                <div class="sphere-showcase">
+                    <h3 style="font-size: 1.4em; font-weight: 400; margin-bottom: 10px;">Live Preview</h3>
+                    <p style="color: #999; margin-bottom: 30px;">Watch your liquid glass beverage form...</p>
+                    
+                    <div class="liquid-sphere-container">
+                        <div class="liquid-blob">
+                            <!-- Glass edge chromatic effect -->
+                            <div class="glass-edge-r"></div>
+                            <div class="glass-edge-g"></div>
+                            <div class="glass-edge-b"></div>
+                            
+                            <!-- Glass shell -->
+                            <div class="glass-shell">
+                                <div class="glass-layer-1"></div>
+                                <div class="glass-layer-2"></div>
+                                
+                                <!-- Liquid core with molecules -->
+                                <div id="liquidCore" class="liquid-core">
+                                    <!-- Blobs added dynamically -->
+                                </div>
+                                
+                                <!-- Glass rim -->
+                                <div class="glass-rim"></div>
+                                
+                                <!-- Specular highlight -->
+                                <div class="specular-highlight"></div>
+                            </div>
+                            
+                            <!-- Shadow -->
+                            <div class="liquid-shadow"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="flavorInfo" class="flavor-info">
+                        <div class="flavor-name">Balanced Pure</div>
+                        <div>A harmonious molecular composition</div>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="secondary-button" onclick="randomizeGenes()">Randomize</button>
+                    <button class="primary-button" onclick="generateDrinks()">Generate Beverages</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 3: Results -->
+        <div id="phase3" class="phase">
+            <h2 class="section-title">Your Liquid Glass Beverages</h2>
+            <p class="section-subtitle">Crafted specifically for your genetic taste profile</p>
+            
+            <div id="resultsGrid" class="results-grid"></div>
+            
+            <div class="action-bar">
+                <div class="button-group">
+                    <button class="secondary-button" onclick="backToConfig()">Adjust Profile</button>
+                    <button class="secondary-button" onclick="regenerate()">Regenerate</button>
+                    <button class="primary-button" onclick="restart()">New Analysis</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let geneData = {
+            TAS2R38: { name: "Bitter Sensitivity", value: 50 },
+            ALDH2: { name: "Metabolism Rate", value: 50 },
+            OR6A2: { name: "Herbal Detection", value: 50 },
+            TAS1R3: { name: "Sweet Perception", value: 50 },
+            MC1R: { name: "Spice Tolerance", value: 50 },
+            ADH1B: { name: "Intensity Preference", value: 50 }
+        };
+
+        const flavorProfiles = [
+            { name: "Sweet Harmony", color: "color-purple", notes: ["Vanilla", "Caramel", "Honey"], category: "sweet" },
+            { name: "Citrus Burst", color: "color-cyan", notes: ["Lemon", "Lime", "Yuzu"], category: "sour" },
+            { name: "Botanical Complex", color: "color-teal", notes: ["Mint", "Basil", "Sage"], category: "herbal" },
+            { name: "Tropical Fusion", color: "color-pink", notes: ["Mango", "Guava", "Coconut"], category: "fruity" },
+            { name: "Spiced Intensity", color: "color-orange", notes: ["Ginger", "Chili", "Star Anise"], category: "spicy" },
+            { name: "Earth & Wood", color: "color-green", notes: ["Coffee", "Cocoa", "Cedar"], category: "bitter" },
+            { name: "Balanced Pure", color: "color-blue", notes: ["Clean", "Smooth", "Refined"], category: "balanced" }
+        ];
+
+        function startAnalysis() {
+            const status = document.getElementById('statusText');
+            status.textContent = 'Analyzing genetic markers...';
+            
+            setTimeout(() => {
+                status.textContent = 'Sequencing complete';
+                setTimeout(() => {
+                    document.getElementById('phase1').classList.remove('active');
+                    document.getElementById('phase2').classList.add('active');
+                    initGeneSliders();
+                    updatePreview();
+                }, 500);
+            }, 2000);
+        }
+
+        function initGeneSliders() {
+            const container = document.getElementById('geneSliders');
+            container.innerHTML = '';
+            
+            Object.keys(geneData).forEach(key => {
+                const gene = geneData[key];
+                const div = document.createElement('div');
+                div.className = 'gene-slider-item';
+                div.innerHTML = `
+                    <div class="gene-header">
+                        <div class="gene-label">${gene.name}</div>
+                        <div class="gene-value-display" id="value_${key}">${Math.round(gene.value)}%</div>
+                    </div>
+                    <input type="range" min="0" max="100" value="${gene.value}" 
+                           class="slider" id="slider_${key}"
+                           oninput="updateGene('${key}', this.value)">
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function updateGene(key, value) {
+            geneData[key].value = parseFloat(value);
+            document.getElementById(`value_${key}`).textContent = Math.round(value) + '%';
+            updatePreview();
+        }
+
+        function updatePreview() {
+            const profile = getDominantProfile();
+            const liquidCore = document.getElementById('liquidCore');
+            const flavorInfo = document.getElementById('flavorInfo');
+            
+            liquidCore.innerHTML = '';
+            
+            const blobCount = 5;
+            const blobClasses = ['blob-1', 'blob-2', 'blob-3', 'blob-4', 'blob-5'];
+            
+            for (let i = 0; i < blobCount; i++) {
+                const blob = document.createElement('div');
+                blob.className = `molecule-blob ${blobClasses[i]} ${profile.color}`;
+                liquidCore.appendChild(blob);
+            }
+            
+            flavorInfo.innerHTML = `
+                <div class="flavor-name">${profile.name}</div>
+                <div>${profile.notes.join(' • ')}</div>
+            `;
+        }
+
+        function getDominantProfile() {
+            let scores = flavorProfiles.map(profile => {
+                let score = 50;
+                
+                if (profile.category === 'sweet' && geneData.TAS1R3.value > 60) score += 30;
+                if (profile.category === 'sour' && geneData.TAS2R38.value > 60) score += 30;
+                if (profile.category === 'bitter' && geneData.TAS2R38.value < 40) score += 30;
+                if (profile.category === 'herbal' && geneData.OR6A2.value < 40) score += 30;
+                if (profile.category === 'spicy' && geneData.MC1R.value > 70) score += 30;
+                if (profile.category === 'fruity' && geneData.TAS1R3.value > 50) score += 20;
+                
+                return { ...profile, score: score + Math.random() * 10 };
+            });
+            
+            scores.sort((a, b) => b.score - a.score);
+            return scores[0];
+        }
+
+        function randomizeGenes() {
+            Object.keys(geneData).forEach(key => {
+                const value = Math.random() * 100;
+                geneData[key].value = value;
+                document.getElementById(`slider_${key}`).value = value;
+                document.getElementById(`value_${key}`).textContent = Math.round(value) + '%';
+            });
+            updatePreview();
+        }
+
+        function generateDrinks() {
+            document.getElementById('phase2').classList.remove('active');
+            document.getElementById('phase3').classList.add('active');
+            
+            const scoredProfiles = flavorProfiles.map(profile => {
+                const score = calculateScore(profile);
+                return { ...profile, matchScore: score };
+            });
+            
+            scoredProfiles.sort((a, b) => b.matchScore - a.matchScore);
+            renderResults(scoredProfiles.slice(0, 6));
+        }
+
+        function calculateScore(profile) {
+            let score = 50;
+            
+            if (profile.category === 'sweet') score += geneData.TAS1R3.value * 0.35;
+            else if (profile.category === 'sour') score += geneData.TAS2R38.value * 0.3;
+            else if (profile.category === 'bitter') score += (100 - geneData.TAS2R38.value) * 0.35;
+            else if (profile.category === 'herbal') score += (100 - geneData.OR6A2.value) * 0.35;
+            else if (profile.category === 'spicy') score += geneData.MC1R.value * 0.4;
+            else if (profile.category === 'fruity') score += geneData.TAS1R3.value * 0.25;
+            
+            return Math.min(Math.max(score + Math.random() * 10, 60), 99);
+        }
+
+        function renderResults(drinks) {
+            const grid = document.getElementById('resultsGrid');
+            grid.innerHTML = '';
+            
+            const ranks = ['BEST MATCH', '2ND PLACE', '3RD PLACE', '4TH PLACE', '5TH PLACE', '6TH PLACE'];
+            
+            drinks.forEach((drink, index) => {
+                const card = document.createElement('div');
+                card.className = 'result-card';
+                
+                card.innerHTML = `
+                    <div class="rank-badge">${ranks[index]}</div>
+                    
+                    <div class="sphere-small-container">
+                        <div style="width: 100%; height: 100%; position: relative; animation: blobFloat 4s ease-in-out infinite;">
+                            <!-- RGB chromatic edges -->
+                            <div style="position: absolute; width: 100%; height: 100%; 
+                                border: 2px solid rgba(255, 100, 150, 0.6); 
+                                border-radius: 48% 52% 55% 45% / 45% 48% 52% 55%;
+                                animation: morphBlob 8s ease-in-out infinite;
+                                transform: translate(-1px, -1px); opacity: 0.6;"></div>
+                            <div style="position: absolute; width: 100%; height: 100%; 
+                                border: 2px solid rgba(100, 255, 150, 0.6); 
+                                border-radius: 48% 52% 55% 45% / 45% 48% 52% 55%;
+                                animation: morphBlob 8s ease-in-out infinite;
+                                transform: translate(0px, 0px); opacity: 0.6;"></div>
+                            <div style="position: absolute; width: 100%; height: 100%; 
+                                border: 2px solid rgba(100, 150, 255, 0.6); 
+                                border-radius: 48% 52% 55% 45% / 45% 48% 52% 55%;
+                                animation: morphBlob 8s ease-in-out infinite;
+                                transform: translate(1px, 1px); opacity: 0.6;"></div>
+                            
+                            <!-- Glass shell -->
+                            <div style="position: absolute; width: 100%; height: 100%; 
+                                background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.9), transparent 40%);
+                                border-radius: 48% 52% 55% 45% / 45% 48% 52% 55%;
+                                animation: morphBlob 8s ease-in-out infinite;
+                                box-shadow: inset 0 0 30px rgba(255,255,255,0.3);">
+                                
+                                <!-- Liquid core -->
+                                <div style="position: absolute; width: 75%; height: 75%; top: 12.5%; left: 12.5%;
+                                    border-radius: 48% 52% 55% 45% / 45% 48% 52% 55%;
+                                    animation: morphBlob 8s ease-in-out infinite 0.5s;
+                                    overflow: hidden;">
+                                    ${generateSmallBlobs(drink.color)}
+                                </div>
+                                
+                                <!-- Glass rim -->
+                                <div style="position: absolute; width: 100%; height: 100%; 
+                                    border: 2px solid rgba(255,255,255,0.6);
+                                    border-radius: 48% 52% 55% 45% / 45% 48% 52% 55%;
+                                    animation: morphBlob 8s ease-in-out infinite;
+                                    box-shadow: inset 0 0 20px rgba(255,255,255,0.4);"></div>
+                                
+                                <!-- Highlight -->
+                                <div style="position: absolute; width: 50px; height: 50px; top: 20%; left: 30%;
+                                    background: radial-gradient(circle, rgba(255,255,255,0.8), transparent 60%);
+                                    border-radius: 50%; filter: blur(8px);"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="match-score">${Math.round(drink.matchScore)}%</div>
+                    <div class="match-label">DNA MATCH</div>
+                    
+                    <div class="flavor-name" style="text-align: center; margin: 15px 0;">${drink.name}</div>
+                    
+                    <div class="flavor-tags">
+                        ${drink.notes.map(note => `<span class="flavor-tag">${note}</span>`).join('')}
+                    </div>
+                    
+                    <div class="genetic-reason">
+                        <strong>Genetic Match:</strong> This liquid glass composition flows perfectly with your 
+                        ${drink.category} preference profile, optimized for your unique taste receptors.
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        function generateSmallBlobs(colorClass) {
+            const positions = [
+                { size: 70, top: 15, left: 25, delay: 0 },
+                { size: 55, top: 50, left: 55, delay: 2 },
+                { size: 50, top: 65, left: 15, delay: 4 },
+                { size: 40, top: 30, left: 60, delay: 3 },
+                { size: 45, top: 50, left: 35, delay: 1.5 }
+            ];
+            
+            return positions.map(p => `
+                <div style="position: absolute; width: ${p.size}px; height: ${p.size}px; 
+                    top: ${p.top}%; left: ${p.left}%; border-radius: 50%; filter: blur(10px); 
+                    opacity: 0.7; animation: flowBlob 10s ease-in-out infinite ${p.delay}s;" 
+                    class="${colorClass}"></div>
+            `).join('');
+        }
+
+        function backToConfig() {
+            document.getElementById('phase3').classList.remove('active');
+            document.getElementById('phase2').classList.add('active');
+        }
+
+        function regenerate() {
+            generateDrinks();
+        }
+
+        function restart() {
+            document.getElementById('phase3').classList.remove('active');
+            document.getElementById('phase1').classList.add('active');
+            document.getElementById('statusText').textContent = '';
+        }
+    </script>
+</body>
+</html>
